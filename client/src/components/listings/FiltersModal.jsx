@@ -91,26 +91,26 @@ export default function FiltersModal({ open, onClose, filters, onApply }) {
 
           <section className="pt-6 border-t border-[#E5DED2]">
             <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#6B665D] mb-3">
-              Nightly budget (USD)
+              Nightly budget (INR)
             </h3>
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-white border border-[#D8CFC0] rounded-xl px-3.5 py-2.5">
-                <label className="block text-[10px] font-bold uppercase text-[#6B665D]">Min ($)</label>
+                <label className="block text-[10px] font-bold uppercase text-[#6B665D]">Min (₹)</label>
                 <input
                   type="number"
                   min={0}
-                  placeholder="15"
+                  placeholder="2000"
                   value={draft.minPrice}
                   onChange={(e) => setDraft((p) => ({ ...p, minPrice: e.target.value }))}
                   className="w-full text-sm font-semibold text-[#173A32] focus:outline-none mt-0.5"
                 />
               </div>
               <div className="bg-white border border-[#D8CFC0] rounded-xl px-3.5 py-2.5">
-                <label className="block text-[10px] font-bold uppercase text-[#6B665D]">Max ($)</label>
+                <label className="block text-[10px] font-bold uppercase text-[#6B665D]">Max (₹)</label>
                 <input
                   type="number"
                   min={0}
-                  placeholder="1000+"
+                  placeholder="50000+"
                   value={draft.maxPrice}
                   onChange={(e) => setDraft((p) => ({ ...p, maxPrice: e.target.value }))}
                   className="w-full text-sm font-semibold text-[#173A32] focus:outline-none mt-0.5"

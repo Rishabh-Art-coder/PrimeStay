@@ -1,23 +1,35 @@
+export const USD_TO_INR_RATE = 85;
+
+export function toINR(usdAmount) {
+  const num = Number(usdAmount) || 0;
+  return Math.round(num * USD_TO_INR_RATE);
+}
+
+export function fromINR(inrAmount) {
+  const num = Number(inrAmount) || 0;
+  return Math.round((num / USD_TO_INR_RATE) * 100) / 100;
+}
+
 export function formatCurrency(amount) {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     maximumFractionDigits: 0,
-  }).format(amount || 0);
+  }).format(toINR(amount));
 }
 
 export function formatShortDate(dateStr) {
   if (!dateStr) return '';
   const d = new Date(dateStr);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
 }
 
 export function formatFullDate(dateStr) {
   if (!dateStr) return '';
   const d = new Date(dateStr);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 export function calcNights(checkIn, checkOut) {

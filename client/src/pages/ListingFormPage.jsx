@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { CATEGORIES, PROPERTY_TYPES, POPULAR_AMENITIES } from '../data/categories';
-import { FALLBACK_IMAGE } from '../utils/format';
+import { FALLBACK_IMAGE, fromINR, toINR } from '../utils/format';
 import { isValidHttpUrl } from '../utils/sanitize';
 
 const LISTING_CATS = CATEGORIES.filter((c) => c.id !== 'All').map((c) => c.id);
@@ -31,8 +31,8 @@ export default function ListingFormPage() {
       lat: 34.0522,
       lng: -118.2437,
     },
-    pricePerNight: 220,
-    cleaningFee: 60,
+    pricePerNight: 12000,
+    cleaningFee: 1500,
     maxGuests: 4,
     bedrooms: 2,
     beds: 2,
@@ -74,8 +74,8 @@ export default function ListingFormPage() {
             lat: l.location?.lat ?? 34.0522,
             lng: l.location?.lng ?? -118.2437,
           },
-          pricePerNight: l.pricePerNight ?? 220,
-          cleaningFee: l.cleaningFee ?? 60,
+          pricePerNight: toINR(l.pricePerNight ?? 140),
+          cleaningFee: toINR(l.cleaningFee ?? 18),
           maxGuests: l.maxGuests ?? 4,
           bedrooms: l.bedrooms ?? 2,
           beds: l.beds ?? 2,
@@ -138,8 +138,8 @@ export default function ListingFormPage() {
     try {
       const payload = {
         ...form,
-        pricePerNight: Number(form.pricePerNight),
-        cleaningFee: Number(form.cleaningFee),
+        pricePerNight: Math.max(15, fromINR(form.pricePerNight)),
+        cleaningFee: Math.max(0, fromINR(form.cleaningFee)),
         maxGuests: Number(form.maxGuests),
         bedrooms: Number(form.bedrooms),
         beds: Number(form.beds),
@@ -268,11 +268,11 @@ export default function ListingFormPage() {
               <h2 className="font-display text-xl font-semibold text-[#173A32]">Rates & capacity</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className={labelClass}>Nightly rate ($) *</label>
-                  <input type="number" required min={15} value={form.pricePerNight} onChange={(e) => setForm((p) => ({ ...p, pricePerNight: e.target.value }))} className={inputClass} />
+                  <label className={labelClass}>Nightly rate (₹) *</label>
+                  <input type="number" required min={1275} value={form.pricePerNight} onChange={(e) => setForm((p) => ({ ...p, pricePerNight: e.target.value }))} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Cleaning fee ($)</label>
+                  <label className={labelClass}>Cleaning fee (₹)</label>
                   <input type="number" min={0} value={form.cleaningFee} onChange={(e) => setForm((p) => ({ ...p, cleaningFee: e.target.value }))} className={inputClass} />
                 </div>
                 <div>

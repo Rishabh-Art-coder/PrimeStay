@@ -56,7 +56,7 @@ export default function Footer() {
               Dedicated guest support available around the clock for arrival coordination, extended stays, and private requests.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold border border-[#F6F2EA]/25 rounded-full px-3.5 py-1.5">
-              <Globe className="w-3.5 h-3.5 text-[#E9A584]" /> English · USD ($)
+              <Globe className="w-3.5 h-3.5 text-[#E9A584]" /> English · INR (₹)
             </div>
           </div>
         </div>

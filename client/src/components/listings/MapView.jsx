@@ -48,8 +48,8 @@ export default function MapView({ listings = [], height = 'calc(100vh - 150px)' 
       const icon = L.divIcon({
         className: 'primestay-map-marker',
         html: `<div class="primestay-price-pin">${escapeHtml(formatCurrency(listing.pricePerNight))}</div>`,
-        iconSize: [70, 28],
-        iconAnchor: [35, 14],
+        iconSize: [88, 28],
+        iconAnchor: [44, 14],
       });
 
       const safeId = encodeURIComponent(String(listing._id || ''));

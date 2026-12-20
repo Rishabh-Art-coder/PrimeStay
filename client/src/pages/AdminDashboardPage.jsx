@@ -26,7 +26,7 @@ import { adminApi } from '../api/admin.api';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
-import { formatCurrency, formatFullDate, FALLBACK_IMAGE } from '../utils/format';
+import { formatCurrency, formatFullDate, FALLBACK_IMAGE, toINR } from '../utils/format';
 
 // Escape CSV values and neutralize spreadsheet formula injection (=, +, -, @)
 function safeCsvCell(value) {
@@ -254,7 +254,7 @@ export default function AdminDashboardPage() {
   const exportUsersCsv = () => {
     downloadCsv(
       'primestay-users.csv',
-      ['Name', 'Email', 'Role', 'Status', 'Superhost', 'Listings', 'Bookings Made', 'Host Earned', 'Total Spent', 'Joined'],
+      ['Name', 'Email', 'Role', 'Status', 'Superhost', 'Listings', 'Bookings Made', 'Host Earned (INR)', 'Total Spent (INR)', 'Joined'],
       filteredUsers.map((u) => [
         u.name,
         u.email,
@@ -263,8 +263,8 @@ export default function AdminDashboardPage() {
         u.superhost ? 'Yes' : 'No',
         u.listingCount || 0,
         u.bookingsMade || 0,
-        u.hostEarned || 0,
-        u.totalSpent || 0,
+        toINR(u.hostEarned || 0),
+        toINR(u.totalSpent || 0),
         u.joinedYear || '',
       ])
     );
@@ -273,7 +273,7 @@ export default function AdminDashboardPage() {
   const exportListingsCsv = () => {
     downloadCsv(
       'primestay-residences.csv',
-      ['Title', 'City', 'State', 'Category', 'Type', 'Host', 'Rate/Night', 'Bedrooms', 'Beds', 'Bathrooms', 'Max Guests', 'Rating', 'Bookings', 'Revenue', 'Status'],
+      ['Title', 'City', 'State', 'Category', 'Type', 'Host', 'Rate/Night (INR)', 'Bedrooms', 'Beds', 'Bathrooms', 'Max Guests', 'Rating', 'Bookings', 'Revenue (INR)', 'Status'],
       filteredListings.map((l) => [
         l.title,
         l.location?.city,
@@ -281,14 +281,14 @@ export default function AdminDashboardPage() {
         l.category,
         l.propertyType,
         l.host?.name,
-        l.pricePerNight,
+        toINR(l.pricePerNight),
         l.bedrooms,
         l.beds,
         l.bathrooms,
         l.maxGuests,
         l.rating,
         l.bookingCount || 0,
-        l.bookingRevenue || 0,
+        toINR(l.bookingRevenue || 0),
         l.isPublished ? 'Live' : 'Hidden',
       ])
     );
@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
   const exportBookingsCsv = () => {
     downloadCsv(
       'primestay-bookings.csv',
-      ['Code', 'Guest', 'Host', 'Residence', 'Check-In', 'Check-Out', 'Nights', 'Guests', 'Status', 'Total Price'],
+      ['Code', 'Guest', 'Host', 'Residence', 'Check-In', 'Check-Out', 'Nights', 'Guests', 'Status', 'Total Price (INR)'],
       filteredBookings.map((b) => [
         b.confirmationCode,
         b.guest?.name,
@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
         b.nights,
         b.totalGuests,
         b.status,
-        b.totalPrice,
+        toINR(b.totalPrice),
       ])
     );
   };

@@ -10,7 +10,7 @@ import SearchModal from '../components/listings/SearchModal';
 import FiltersModal from '../components/listings/FiltersModal';
 import MapView from '../components/listings/MapView';
 import Footer from '../components/layout/Footer';
-import { calcNights, formatCurrency, todayISO } from '../utils/format';
+import { calcNights, formatCurrency, fromINR, todayISO } from '../utils/format';
 
 const DEFAULT_FILTERS = {
   minPrice: '',
@@ -92,8 +92,8 @@ export default function HomePage() {
       if (searchParams.checkIn) params.checkIn = searchParams.checkIn;
       if (searchParams.checkOut) params.checkOut = searchParams.checkOut;
       if (searchParams.guests) params.guests = searchParams.guests;
-      if (filters.minPrice) params.minPrice = filters.minPrice;
-      if (filters.maxPrice) params.maxPrice = filters.maxPrice;
+      if (filters.minPrice) params.minPrice = Math.floor(fromINR(filters.minPrice));
+      if (filters.maxPrice) params.maxPrice = Math.ceil(fromINR(filters.maxPrice));
       if (filters.propertyType !== 'All') params.propertyType = filters.propertyType;
       if (filters.bedrooms) params.bedrooms = filters.bedrooms;
       if (filters.beds) params.beds = filters.beds;
